@@ -1,2 +1,6 @@
 # Preserve source bytes for the SHA-256 manifest.
 * -text
+
+# Vivado-generated files
+scripts/spi_design_1_bd.tcl linguist-generated=true
+hardware/spi_design_1_wrapper.v linguist-generated=true
