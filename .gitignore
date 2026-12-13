@@ -1,0 +1,26 @@
+# Vivado generated files
+.Xil/
+*.cache/
+*.gen/
+*.runs/
+*.sim/
+*.hw/
+*.ip_user_files/
+*.tmp/
+*.jou
+*.log
+*.wdb
+*.dcp
+*.bit
+*.xsa
+# Vitis generated files
+.metadata/
+Debug/
+Release/
+*.elf
+*.o
+*.d
+# Local build and OS files
+build/
+.DS_Store
+Thumbs.db

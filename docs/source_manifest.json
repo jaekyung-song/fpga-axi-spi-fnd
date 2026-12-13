@@ -1,0 +1,122 @@
+[
+  {
+    "path": "constraints/Basys-3-Master.xdc",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/constrs_1/imports/Vivado/Basys-3-Master.xdc",
+    "sha256": "c12f6c1e4d263786678899c5c105ee7cacf97827678f419439dcc2712d691878"
+  },
+  {
+    "path": "firmware/lscript.ld",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/workspace/axi_spi_fnd/src/lscript.ld",
+    "sha256": "6f1a559682d17026d8b52b0dc490489823b62280229226a78256424a1e58c499"
+  },
+  {
+    "path": "firmware/main.c",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/workspace/axi_spi_fnd/src/main.c",
+    "sha256": "dd6b197a33e6bca01fb9028b59d380c979d44700146b51a3a4464d48b897fa6a"
+  },
+  {
+    "path": "hardware/spi_design_1.bd",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/sources_1/bd/spi_design_1/spi_design_1.bd",
+    "sha256": "c78e791d8d7ddd34e058cf7684cc92d156cd79cbc9c990bae3d7810c6b8d58bc"
+  },
+  {
+    "path": "hardware/spi_design_1_wrapper.v",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.gen/sources_1/bd/spi_design_1/hdl/spi_design_1_wrapper.v",
+    "sha256": "7becb52a5b12bb0896ecd7a7b7edaabf9d9d9e088ab22b0287882cad9f52a748"
+  },
+  {
+    "path": "ip_repo/spi_1.0/bd/bd.tcl",
+    "original_relative_path": "ip_repo/spi_1.0/bd/bd.tcl",
+    "sha256": "1c84726f85b384b436e268025ceca83ffa845ba278ff1acf1650a58ebd373fc6"
+  },
+  {
+    "path": "ip_repo/spi_1.0/component.xml",
+    "original_relative_path": "ip_repo/spi_1.0/component.xml",
+    "sha256": "1da16de5d1ea7ddc786b5a9debe4d9dde837610d896fe2701898e10ed0245606"
+  },
+  {
+    "path": "ip_repo/spi_1.0/drivers/spi_v1_0/data/spi.mdd",
+    "original_relative_path": "ip_repo/spi_1.0/drivers/spi_v1_0/data/spi.mdd",
+    "sha256": "5ed259a0e167b7af9336b467e437b452157913347aaad8f9690822b5ec71c3d8"
+  },
+  {
+    "path": "ip_repo/spi_1.0/drivers/spi_v1_0/data/spi.tcl",
+    "original_relative_path": "ip_repo/spi_1.0/drivers/spi_v1_0/data/spi.tcl",
+    "sha256": "f6dd09dda35e0e8161e14f63260119fcbdfc3f5175039d9c6db6ed1efe48a24d"
+  },
+  {
+    "path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/Makefile",
+    "original_relative_path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/Makefile",
+    "sha256": "65f19cbacc9493e35423357b803f3c3c9cdb0403890ccea127d6bb2b608874d9"
+  },
+  {
+    "path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/spi.c",
+    "original_relative_path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/spi.c",
+    "sha256": "26cce1961d06c322ca4827492bff49d74a7384471afbe9e964c562e740d756d9"
+  },
+  {
+    "path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/spi.h",
+    "original_relative_path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/spi.h",
+    "sha256": "d83a05d8c83185f55997e3e384820082101ef09c65d5be87ccc30cb84c9c8afa"
+  },
+  {
+    "path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/spi_selftest.c",
+    "original_relative_path": "ip_repo/spi_1.0/drivers/spi_v1_0/src/spi_selftest.c",
+    "sha256": "0d75554f3e17bca0f467dad1081cd57bf9d02f657582705cbed74aae0b37dff0"
+  },
+  {
+    "path": "ip_repo/spi_1.0/hdl/spi_v1_0.v",
+    "original_relative_path": "ip_repo/spi_1.0/hdl/spi_v1_0.v",
+    "sha256": "0399a86c01f1720e82676073e3759f3ea71fe753ddadd5e3aa79609aa23ec2e1"
+  },
+  {
+    "path": "ip_repo/spi_1.0/hdl/spi_v1_0_S00_AXI.v",
+    "original_relative_path": "ip_repo/spi_1.0/hdl/spi_v1_0_S00_AXI.v",
+    "sha256": "fa23af0fa5a875ea81e9e4cdf6fdc5d33f0efb6742c84a65c2083455a1410f47"
+  },
+  {
+    "path": "ip_repo/spi_1.0/src/spi_master.v",
+    "original_relative_path": "ip_repo/spi_1.0/src/spi_master.v",
+    "sha256": "b9a15c67b606b626e4af1ea8684c85307a146fe78511d141952ddc9f889123b5"
+  },
+  {
+    "path": "ip_repo/spi_1.0/xgui/spi_v1_0.tcl",
+    "original_relative_path": "ip_repo/spi_1.0/xgui/spi_v1_0.tcl",
+    "sha256": "d3bdad2581bf5be90effcaa8ec53fc77d58c47531b269aa830f46158abdc4866"
+  },
+  {
+    "path": "rtl/fnd_controller.v",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/sources_1/imports/RTL/fnd_controller.v",
+    "sha256": "9a7142089578b2e8ad3c3bc2e37ee84e1fd382e1464479af5677739ff809020e"
+  },
+  {
+    "path": "rtl/spi_fnd_controller.v",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/sources_1/new/spi_fnd_controller.v",
+    "sha256": "0ab5f9719ed6c93a29c0be6bee4bce57fd736998d565b4eae5a46f383404d8fd"
+  },
+  {
+    "path": "rtl/spi_slave.v",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/sources_1/new/spi_slave.v",
+    "sha256": "ea7d28e2c3be2e4a9d288c79f65816e24fa52d0bb0e933c89736b00eb9285872"
+  },
+  {
+    "path": "tb/tb_axi_spi.sv",
+    "original_relative_path": "ip_repo/spi_1.0/src/tb_axi_spi.sv",
+    "sha256": "57053e047336cd76883382e4150ca5cb6b9f3fec19153a16a7ef48f0a548da13"
+  },
+  {
+    "path": "tb/tb_spi_fnd_controller.sv",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/sim_1/new/tb_spi_fnd_controller.sv",
+    "sha256": "2e2bd9fdaefb02407504427aba53c7543cc2596425cdb7b20a0fd0b8ea7a37ee"
+  },
+  {
+    "path": "tb/tb_spi_master.sv",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/sim_1/imports/new/tb_spi_master.sv",
+    "sha256": "0c96d7a321de67abcf67fa51980aefdbd710adbfcff416f053bd2cb0f16d57aa"
+  },
+  {
+    "path": "tb/tb_spi_master_slave.sv",
+    "original_relative_path": "Mini_Project_AXI_SPI_FND_Controller/Mini_Project_AXI_SPI_FND_Controller.srcs/sim_1/new/tb_spi_master_slave.sv",
+    "sha256": "8d6f7815490f4d520c7430de474b5d927aa59ee27f9d7e4ea93bfadc763f83ed"
+  }
+]

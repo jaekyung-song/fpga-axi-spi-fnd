@@ -1,2 +1,172 @@
-# fpga-axi-spi-fnd
-FPGA-based FND control system using AXI4-Lite, SPI, and MicroBlaze on Basys3.
+# AXI SPI FND Controller
+
+**FPGA Hardware–Software Co-Design | Basys 3 · MicroBlaze · AXI4-Lite · SPI**
+
+PC에서 UART로 입력한 1바이트(0–255)를 MicroBlaze 펌웨어와 AXI4-Lite SPI Custom IP를 통해 전송하고, SPI Slave가 수신한 값을 FPGA 보드의 4자리 FND에 10진수(0000–0255)로 표시하는 개인 프로젝트입니다.
+
+| 프로젝트 기간 | 구분 | 개발 환경 |
+| --- | --- | --- |
+| 2026.11.25–2026.11.28 | 개인 프로젝트 | Vivado / Vitis 2020.2, Basys 3 |
+
+| 실제 보드 시연 (11월) | SPI 전이중 재검증 (12월) | AXI SPI 재검증 (12월) |
+| :---: | :---: | :---: |
+| **7/7** 표시 일치 | **4/4** PASS | **4/4** PASS |
+
+## 1. Demo
+
+![Basys 3 — UART 0xAA, FND 0170](docs/images/board-demo-aa.jpg)
+
+[실물 동작 영상 (MP4, 약 24초)](docs/images/board-demo.mp4) · 2026년 11월 기존 시연 영상에서 발췌한 화면입니다. 영상은 저장소용으로 무음 변환했습니다.
+
+## 2. Development Environment
+
+| 항목 | 사양 |
+| --- | --- |
+| FPGA | Digilent Basys 3 / Artix-7 XC7A35T-1CPG236-1 |
+| Toolchain | Vivado 2020.2, Vitis 2020.2, XSim |
+| Language | Verilog HDL, SystemVerilog, C |
+| CPU / Clock | MicroBlaze, 128 KB local BRAM / 100 MHz |
+| UART | 9600 bps, 8N1 |
+| AXI | AXI4-Lite, 32-bit data, 4-bit local address |
+| SPI | Mode 0 (CPOL=0, CPHA=0), 8-bit, MSB first |
+| FND | 4-digit seven-segment, active-low COM / SEG |
+
+## 3. Contribution
+
+- **직접 구현:** SPI Slave RTL, SPI-FND 통합 모듈, AXI SPI 레지스터 제어 로직, MicroBlaze C 펌웨어.
+- **이전 직접 설계 후 재사용:** SPI Master 및 FND 구동 RTL.
+- **IP 활용 및 통합:** AMD/Xilinx MicroBlaze, AXI UARTLite, AXI Interconnect 및 클럭·리셋 IP. 제공 IP 자체를 독자 설계한 것으로 주장하지 않습니다.
+- **검증:** SystemVerilog 테스트벤치, XSim, FPGA 실물 배선 및 표시 결과 비교.
+
+## 4. System Architecture
+
+```mermaid
+flowchart LR
+    PC[PC / UART terminal]
+    subgraph FPGA[Basys 3 FPGA]
+        UART[AXI UARTLite]
+        AXI[AXI Interconnect]
+        CPU[MicroBlaze / C]
+        subgraph IP[AXI SPI Custom IP]
+            REG[SR / TDR / RDR / BRR]
+            M[SPI Master]
+            REG <--> M
+        end
+        S[SPI Slave]
+        F[FND Controller]
+        DISP[4-digit FND]
+        CPU <--> AXI
+        AXI <--> UART
+        AXI <--> REG
+        S -->|8-bit RX| F -->|COM / SEG| DISP
+    end
+    PC <-->|USB UART| UART
+    M -->|JB to JC: SCLK / MOSI / SS_N| S
+    S -->|JC to JB: MISO| M
+```
+
+SPI Master와 Slave는 동일 FPGA 내부에 구현하되, 신호는 보드 외부의 JB–JC 점퍼 4개를 통해 연결합니다. Slave의 송신값은 `0x00`으로 고정되므로 MISO 수신값 자체는 FND 표시 성공을 보증하지 않습니다.
+
+| Signal | Master (JB) | Slave (JC) | Direction |
+| --- | --- | --- | --- |
+| SCLK | JB1 / A14 | JC1 / K17 | Master → Slave |
+| MOSI | JB2 / A16 | JC2 / M18 | Master → Slave |
+| MISO | JB3 / B15 | JC3 / N17 | Slave → Master |
+| SS_N | JB4 / B16 | JC4 / P18 | Master → Slave |
+
+## 5. RTL & Firmware
+
+### SPI / FND
+
+- Master와 Slave는 `IDLE → START → DATA → STOP` 상태로 8비트 프레임을 처리합니다.
+- Mode 0의 상승 에지 수신, 하강 에지 송신 규칙을 적용하고 Slave는 입력을 2단 동기화합니다.
+- SCLK = 100 MHz / (2 × (BRR + 1)). BRR 49는 1 MHz, BRR 4는 10 MHz입니다.
+- Slave 수신값을 FND 구동기에 전달하고, 자리 분리·MUX·세그먼트 디코딩으로 4자리 10진수 표시를 구현합니다.
+
+### AXI SPI register map
+
+SPI base address: `0x44A00000` · UARTLite base address: `0x40600000`.
+
+| Register | Offset | Access | Description |
+| --- | --- | --- | --- |
+| SR | `0x00` | R | bit 0 BUSY (`w_busy OR tx_start`), bit 1 RX_FLAG |
+| TDR | `0x04` | R/W | TX byte; idle 상태에서 하위 바이트 쓰기로 전송 시작 |
+| RDR | `0x08` | R | RX byte; 읽으면 RX_FLAG clear |
+| BRR | `0x0C` | R/W | Clock divider, reset 49 |
+
+### MicroBlaze firmware
+
+`firmware/main.c`는 UART에서 수신한 바이트를 TDR에 기록하고, BUSY 해제와 RX_FLAG 설정을 기다린 뒤 RDR을 읽습니다. UART 콘솔의 FND 값은 TX에서 계산한 예상값이며, 실제 표시 검증은 FND 출력과 실물 영상으로 수행했습니다.
+
+```mermaid
+flowchart TD
+    A[BRR = 49] --> B[Receive UART byte]
+    B --> C[Wait until BUSY = 0]
+    C --> D[Write TDR]
+    D --> E[Wait until BUSY = 0]
+    E --> F[Wait until RX_FLAG = 1]
+    F --> G[Read RDR / clear flag]
+    G --> H[Print TX and expected FND]
+    H --> B
+```
+
+## 6. Verification & Results
+
+2026년 12월 13일, 정리된 소스에서 Vivado/Vitis 2020.2로 시뮬레이션과 하드웨어·펌웨어 재빌드를 수행했습니다.
+
+| Verification | Result | Scope |
+| --- | --- | --- |
+| AXI SPI loopback | 4/4 PASS | 1 MHz / 10 MHz, 레지스터 및 RX_FLAG 확인 |
+| SPI Master–Slave | 4/4 PASS | 1 MHz / 10 MHz, 양방향 RX 비교 |
+| SPI–FND | 3/3 RX 일치 | 1 MHz, COM/SEG 12개 로그 대조 |
+| SPI Master standalone | 정상 종료 | 자동 비교 없는 테스트벤치 |
+| Block Design restoration | PASS | Tcl 복원 및 IP output generation |
+| Synthesis / Implementation | 완료 | 사용자 지정 timing constraints 충족 |
+| Bitstream / XSA | 생성 완료 | 복원된 하드웨어 프로젝트 |
+| Vitis | Build Finished | MicroBlaze ELF 생성 |
+
+![Rebuild timing summary](docs/images/rebuild-timing.png)
+
+| WNS | TNS | WHS | THS | Failing endpoints |
+| ---: | ---: | ---: | ---: | ---: |
+| +0.780 ns | 0.000 ns | +0.046 ns | 0.000 ns | 0 |
+
+![Vitis firmware build](docs/images/rebuild-firmware.png)
+
+재빌드 ELF의 `text/data/bss`는 각각 5,320 / 268 / 3,108 bytes입니다. 실물 테스트 7건은 11월 기존 시연 기록이며, 12월에는 보드 재프로그램 및 실제 동작 재검증을 수행하지 않았습니다.
+
+상세 테스트 데이터와 확인 범위: [Verification record](docs/results/verification.md).
+
+## 7. Troubleshooting
+
+| 문제 | 원인 및 해결 |
+| --- | --- |
+| SPI 루프백 MOSI/MISO가 X 또는 Hi-Z로 표시 | 실제 연결선 `w_loop`를 관찰하고 AXI TB의 MOSI–MISO 루프백 연결 확인 |
+| XSim module resolution 오류 | 기존 프로젝트에서 Verilog/SystemVerilog 라이브러리 설정을 `xil_defaultlib`로 통일 |
+| FPGA 프로그램 후 UART COM 포트 미생성 | USB Serial Converter B의 Load VCP 활성화 후 USB 재연결; JTAG용 A 유지 |
+
+위 항목은 11월 발표자료에 기록된 해결 과정입니다.
+
+## 8. Build & Reproduce
+
+[실행 및 복원 가이드](docs/build.md)에 XSim 명령, Vivado Tcl 복원, Bitstream/XSA 생성 및 Vitis 펌웨어 빌드 순서를 정리했습니다. Vivado/Vitis 2020.2와 Basys 3 board files(1.2)가 필요합니다.
+
+```text
+fpga-axi-spi-fnd/
+├── rtl/         # SPI Slave, FND 및 통합 RTL
+├── ip_repo/     # SPI Master를 포함한 AXI SPI Custom IP
+├── hardware/    # 원본 Block Design 및 wrapper 참고본
+├── firmware/    # MicroBlaze C 및 linker script
+├── tb/          # SystemVerilog TB 4종
+├── constraints/ # Basys 3 XDC
+├── scripts/     # Vivado Tcl 복원 스크립트
+└── docs/        # 시연 영상, 결과, 빌드 가이드 및 출처
+```
+
+## 9. Limitations & Next Steps
+
+- 실제 FPGA 보드 동작은 1 MHz에서 7개 시연 사례로 확인했습니다. 10 MHz는 시뮬레이션 범위이며 외부 Pmod 타이밍을 별도 계측하지 않았습니다.
+- AXI 테스트는 지정 시나리오에 한정되며 전체 프로토콜 적합성, 256개 입력 전수 검사, 장시간 반복 전송은 미검증입니다.
+- 펌웨어의 polling loop에는 timeout이 없습니다. 오류 대응과 다중 바이트 처리 등을 후속 개선 과제로 남깁니다.
+
+[Source provenance](docs/source-review.md) · 원본 발표자료 및 소스에서 정리한 프로젝트입니다. 제공 IP와 교육자료의 권리는 각 권리자에게 있으며 공개 권한 검토 전에는 재배포하지 않습니다.
