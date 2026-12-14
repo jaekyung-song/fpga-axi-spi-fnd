@@ -7,7 +7,7 @@
 - IP `component.xml`의 참조 파일을 상대경로와 함께 보존했습니다.
 - `hardware/`는 원본 BD/wrapper 참고본이며, `scripts/spi_design_1_bd.tcl`은 원본 생성 Tcl, `scripts/rebuild_hardware.tcl`은 새 복원 보조 스크립트입니다.
 - 캐시·컴파일 결과·BSP·원본 XPR·XSA·bitstream·ELF는 등록하지 않습니다. [빌드 가이드](build.md)로 재생성합니다.
-- README, 가이드 및 검증 기록은 원본 기술보고서(PPTX, 2026.11.29, 29쪽), 소스, 2026.12.13 사용자 실행 로그 및 스크린샷을 바탕으로 새로 작성했습니다. 영상은 원본 MOV의 영상 스트림을 무음 MP4로 변환한 것입니다. 스크린샷은 관련 결과 영역만 잘랐습니다.
+- README, 가이드 및 검증 기록은 원본 기술보고서(PPTX, 2026.11.29, 29쪽), 소스, 2026.12.13 사용자 실행 로그 및 스크린샷을 바탕으로 새로 작성했습니다. 영상은 원본 제출 ZIP에 포함된 MOV 파일을 재인코딩 없이 제공하며, 원본 해상도와 오디오를 유지합니다. 스크린샷은 관련 결과 영역만 잘랐습니다.
 - 사용자 환경에서 시뮬레이션 4종, Tcl 프로젝트 복원, 합성·구현, bitstream, XSA, Vitis 펌웨어 빌드까지 확인했습니다. 새 FPGA 실물 동작 검증은 하지 않았습니다.
 
 ## Code origin and contribution boundaries
