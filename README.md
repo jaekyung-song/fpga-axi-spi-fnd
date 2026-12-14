@@ -1,5 +1,7 @@
 # AXI SPI FND Controller
 
+**AXI SPI 기반 FND 제어 시스템**
+
 **FPGA Hardware–Software Co-Design | Basys 3 · MicroBlaze · AXI4-Lite · SPI**
 
 PC에서 UART로 입력한 1바이트(0–255)를 MicroBlaze 펌웨어와 AXI4-Lite SPI Custom IP를 통해 전송하고, SPI Slave가 수신한 값을 FPGA 보드의 4자리 FND에 10진수(0000–0255)로 표시하는 개인 프로젝트입니다.
@@ -145,7 +147,7 @@ flowchart TD
 | XSim module resolution 오류 | 기존 프로젝트에서 Verilog/SystemVerilog 라이브러리 설정을 `xil_defaultlib`로 통일 |
 | FPGA 프로그램 후 UART COM 포트 미생성 | USB Serial Converter B의 Load VCP 활성화 후 USB 재연결; JTAG용 A 유지 |
 
-위 항목은 11월 발표자료에 기록된 해결 과정입니다.
+위 항목은 11월 기술보고서에 기록된 해결 과정입니다.
 
 ## 8. Build & Reproduce
 
@@ -177,4 +179,4 @@ fpga-axi-spi-fnd/
 
 이 저장소에는 별도의 포괄적 사용 허가를 부여하는 `LICENSE` 파일이 포함되어 있지 않습니다. 교육 자료, 제공 IP, 생성된 IP 구성요소, 보드 제약 파일 및 기타 제3자 자료는 각 원권리자의 라이선스와 배포 조건을 따릅니다. 파일을 재사용·수정·재배포하거나 상업적으로 이용하기 전에는 해당 파일의 라이선스와 필요한 권한을 별도로 확인해야 합니다. 권리 또는 배포 조건이 확인되지 않은 자료에 대해서는 이 저장소가 별도 사용 권한을 부여하지 않습니다.
 
-원본 발표자료와 관련 표준 문서는 출처 확인을 위해 참조했으며, 해당 문서 전체를 이 저장소에 재배포하지 않습니다.
+원본 기술보고서와 관련 표준 문서는 출처 확인을 위해 참조했으며, 해당 문서 전체를 이 저장소에 재배포하지 않습니다.
