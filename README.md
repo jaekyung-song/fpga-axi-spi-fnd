@@ -17,11 +17,11 @@ Basys 3에서 UART로 입력한 1바이트(0–255)를 MicroBlaze와 AXI4-Lite S
 
 ## 1. Demo
 
-[![Basys 3 — UART 0xAA 입력, FND 0170 표시](docs/images/board-demo-aa.jpg)](docs/images/board-demo.mp4)
+[![Basys 3 — UART 0xAA 입력, FND 0170 표시](docs/images/board-demo-aa.jpg)](docs/images/board-demo.mov)
 
-**[실물 시연 영상 보기 (MP4 · 약 24초)](docs/images/board-demo.mp4)**
+**[실물 시연 영상 보기 (MOV 원본 · 약 24초)](docs/images/board-demo.mov)**
 
-2026년 11월 실물 시연에서 발췌한 화면입니다. 영상은 저장소용으로 무음 변환했습니다.
+2026년 11월 실물 시연에서 발췌한 화면입니다. 영상은 촬영 원본 MOV 파일을 재인코딩 없이 제공합니다. 브라우저에서 재생되지 않을 경우 원본 파일을 내려받아 확인할 수 있습니다.
 
 ## 2. Contribution
 
