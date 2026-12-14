@@ -1,26 +1,40 @@
 # AXI SPI FND Controller
 
-**AXI SPI 기반 FND 제어 시스템**
+**AXI SPI 기반 FND 제어 시스템 · FPGA Hardware–Software Co-Design**
 
-**FPGA Hardware–Software Co-Design | Basys 3 · MicroBlaze · AXI4-Lite · SPI**
+Basys 3에서 UART로 입력한 1바이트(0–255)를 MicroBlaze와 AXI4-Lite SPI Custom IP를 통해 전송하고, 수신 데이터를 4자리 FND에 10진수(0000–0255)로 표시하는 개인 프로젝트입니다.
 
-PC에서 UART로 입력한 1바이트(0–255)를 MicroBlaze 펌웨어와 AXI4-Lite SPI Custom IP를 통해 전송하고, SPI Slave가 수신한 값을 FPGA 보드의 4자리 FND에 10진수(0000–0255)로 표시하는 개인 프로젝트입니다.
+`Basys 3` · `MicroBlaze` · `AXI4-Lite` · `SPI` · `Verilog / SystemVerilog` · `C`
 
-| 프로젝트 기간 | 구분 | 개발 환경 |
-| --- | --- | --- |
-| 2026.11.25–2026.11.28 | 개인 프로젝트 | Vivado / Vitis 2020.2, Basys 3 |
+**개발 기간:** 2026.11.25–2026.11.28 · 개인 프로젝트 · Vivado / Vitis 2020.2
 
-| 실제 보드 시연 (11월) | SPI 전이중 재검증 (12월) | AXI SPI 재검증 (12월) |
+[실물 시연](#1-demo) · [개인 기여도](#2-contribution) · [시스템 설계](#4-system-architecture) · [검증 결과](#6-verification--results) · [빌드 가이드](docs/build.md)
+
+| FPGA 실물 검증 | SPI Master–Slave | AXI SPI 루프백 |
 | :---: | :---: | :---: |
 | **7/7** 표시 일치 | **4/4** PASS | **4/4** PASS |
+| 11월 · 1 MHz | 12월 · 1 MHz 및 10 MHz | 12월 · 1 MHz 및 10 MHz |
 
 ## 1. Demo
 
-![Basys 3 — UART 0xAA, FND 0170](docs/images/board-demo-aa.jpg)
+[![Basys 3 — UART 0xAA 입력, FND 0170 표시](docs/images/board-demo-aa.jpg)](docs/images/board-demo.mp4)
 
-[실물 동작 영상 (MP4, 약 24초)](docs/images/board-demo.mp4) · 2026년 11월 기존 시연 영상에서 발췌한 화면입니다. 영상은 저장소용으로 무음 변환했습니다.
+**[실물 시연 영상 보기 (MP4 · 약 24초)](docs/images/board-demo.mp4)**
 
-## 2. Development Environment
+2026년 11월 실물 시연에서 발췌한 화면입니다. 영상은 저장소용으로 무음 변환했습니다.
+
+## 2. Contribution
+
+| 구분 | 구현 및 담당 내용 |
+| --- | --- |
+| **직접 구현** | [SPI Slave RTL](rtl/spi_slave.v), [SPI-FND 통합 RTL](rtl/spi_fnd_controller.v), [AXI SPI 레지스터 제어](ip_repo/spi_1.0/hdl/spi_v1_0_S00_AXI.v), [MicroBlaze C 펌웨어](firmware/main.c) |
+| **이전 직접 설계 후 재사용** | [SPI Master](ip_repo/spi_1.0/src/spi_master.v), [FND 구동 RTL](rtl/fnd_controller.v) |
+| **IP 활용 및 통합** | AMD/Xilinx MicroBlaze, AXI UARTLite, AXI Interconnect 및 클럭·리셋 IP |
+| **검증** | [SystemVerilog 테스트벤치](tb/), XSim, FPGA 실물 배선 및 표시 결과 비교 |
+
+제공 IP 자체를 독자 설계한 것으로 주장하지 않습니다. 상세 구분은 [소스 출처 및 검토](docs/source-review.md)를 참고해 주세요.
+
+## 3. Development Environment
 
 | 항목 | 사양 |
 | --- | --- |
@@ -32,13 +46,6 @@ PC에서 UART로 입력한 1바이트(0–255)를 MicroBlaze 펌웨어와 AXI4-L
 | AXI | AXI4-Lite, 32-bit data, 4-bit local address |
 | SPI | Mode 0 (CPOL=0, CPHA=0), 8-bit, MSB first |
 | FND | 4-digit seven-segment, active-low COM / SEG |
-
-## 3. Contribution
-
-- **직접 구현:** SPI Slave RTL, SPI-FND 통합 모듈, AXI SPI 레지스터 제어 로직, MicroBlaze C 펌웨어.
-- **이전 직접 설계 후 재사용:** SPI Master 및 FND 구동 RTL.
-- **IP 활용 및 통합:** AMD/Xilinx MicroBlaze, AXI UARTLite, AXI Interconnect 및 클럭·리셋 IP. 제공 IP 자체를 독자 설계한 것으로 주장하지 않습니다.
-- **검증:** SystemVerilog 테스트벤치, XSim, FPGA 실물 배선 및 표시 결과 비교.
 
 ## 4. System Architecture
 
@@ -67,7 +74,7 @@ flowchart LR
     S -->|JC to JB: MISO| M
 ```
 
-SPI Master와 Slave는 동일 FPGA 내부에 구현하되, 신호는 보드 외부의 JB–JC 점퍼 4개를 통해 연결합니다. Slave의 송신값은 `0x00`으로 고정되므로 MISO 수신값 자체는 FND 표시 성공을 보증하지 않습니다.
+SPI Master와 Slave는 동일 FPGA 내부에 구현하되, 신호는 보드 외부의 JB–JC 점퍼 4개를 통해 연결합니다. 통합 시스템에서 Slave의 송신 데이터는 `0x00`으로 고정되므로 MISO 수신값 자체는 FND 표시 성공을 보증하지 않습니다.
 
 | Signal | Master (JB) | Slave (JC) | Direction |
 | --- | --- | --- | --- |
@@ -81,7 +88,7 @@ SPI Master와 Slave는 동일 FPGA 내부에 구현하되, 신호는 보드 외�
 ### SPI / FND
 
 - Master와 Slave는 `IDLE → START → DATA → STOP` 상태로 8비트 프레임을 처리합니다.
-- Mode 0의 상승 에지 수신, 하강 에지 송신 규칙을 적용하고 Slave는 입력을 2단 동기화합니다.
+- Mode 0의 상승 에지 수신, 하강 에지 송신 규칙을 적용합니다. Slave의 SCLK·SS_N·MOSI 입력을 2단 동기화하고 SCLK의 상승·하강 에지를 검출합니다.
 - SCLK = 100 MHz / (2 × (BRR + 1)). BRR 49는 1 MHz, BRR 4는 10 MHz입니다.
 - Slave 수신값을 FND 구동기에 전달하고, 자리 분리·MUX·세그먼트 디코딩으로 4자리 10진수 표시를 구현합니다.
 
@@ -95,6 +102,9 @@ SPI base address: `0x44A00000` · UARTLite base address: `0x40600000`.
 | TDR | `0x04` | R/W | TX byte; idle 상태에서 하위 바이트 쓰기로 전송 시작 |
 | RDR | `0x08` | R | RX byte; 읽으면 RX_FLAG clear |
 | BRR | `0x0C` | R/W | Clock divider, reset 49 |
+
+> **핵심 설계 판단 — BUSY 상태 공백 방지**  
+> SR의 BUSY를 `w_busy | tx_start`로 구성하여 TDR 쓰기 이후 SPI Master의 busy가 활성화되기 전까지 발생할 수 있는 상태 공백을 방지했습니다. 수신 완료 시 RDR과 RX_FLAG를 갱신하고 RDR 읽기로 플래그를 해제합니다.
 
 ### MicroBlaze firmware
 
@@ -127,6 +137,8 @@ flowchart TD
 | Bitstream / XSA | 생성 완료 | 복원된 하드웨어 프로젝트 |
 | Vitis | Build Finished | MicroBlaze ELF 생성 |
 
+### Timing & Firmware Build
+
 ![Rebuild timing summary](docs/images/rebuild-timing.png)
 
 | WNS | TNS | WHS | THS | Failing endpoints |
@@ -135,7 +147,9 @@ flowchart TD
 
 ![Vitis firmware build](docs/images/rebuild-firmware.png)
 
-재빌드 ELF의 `text/data/bss`는 각각 5,320 / 268 / 3,108 bytes입니다. 실물 테스트 7건은 11월 기존 시연 기록이며, 12월에는 보드 재프로그램 및 실제 동작 재검증을 수행하지 않았습니다.
+재빌드 ELF의 `text/data/bss`는 각각 5,320 / 268 / 3,108 bytes입니다.
+
+> **검증 범위:** 실물 테스트 7건은 11월 기존 시연 기록입니다. 12월에는 시뮬레이션 및 재빌드를 수행했으며, 보드 재프로그램 및 실물 재검증은 수행하지 않았습니다.
 
 상세 테스트 데이터와 확인 범위: [Verification record](docs/results/verification.md).
 
@@ -169,7 +183,7 @@ fpga-axi-spi-fnd/
 
 - 실제 FPGA 보드 동작은 1 MHz에서 7개 시연 사례로 확인했습니다. 10 MHz는 시뮬레이션 범위이며 외부 Pmod 타이밍을 별도 계측하지 않았습니다.
 - AXI 테스트는 지정 시나리오에 한정되며 전체 프로토콜 적합성, 256개 입력 전수 검사, 장시간 반복 전송은 미검증입니다.
-- 펌웨어의 polling loop에는 timeout이 없습니다. 오류 대응과 다중 바이트 처리 등을 후속 개선 과제로 남깁니다.
+- 펌웨어의 폴링 루프에는 타임아웃이 없습니다. 오류 대응과 다중 바이트 처리 등을 후속 개선 과제로 남깁니다.
 
 ## 10. Source & Attribution
 
