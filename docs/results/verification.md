@@ -77,7 +77,7 @@ Evidence: [timing screenshot crop](../images/rebuild-timing.png), [firmware cons
 
 ## Historical board demo — November 2026
 
-Original presentation slide 24 reports the following seven tests at 1 MHz. The recorded video is preserved as a silent compressed copy; the 16.5-second frame shows FND 0170 for AA. The full sequence below is sourced from the presentation, not a new test or independent frame-by-frame measurement.
+Page 24 of the original technical report (PPTX) reports the following seven tests at 1 MHz. The recorded video is preserved as a silent compressed copy; the 16.5-second frame shows FND 0170 for AA. The full sequence below is sourced from the technical report, not a new test or independent frame-by-frame measurement.
 
 | UART HEX | Decimal | Observed FND |
 | --- | ---: | --- |
