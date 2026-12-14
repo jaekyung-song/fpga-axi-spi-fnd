@@ -7,7 +7,7 @@
 - IP `component.xml`의 참조 파일을 상대경로와 함께 보존했습니다.
 - `hardware/`는 원본 BD/wrapper 참고본이며, `scripts/spi_design_1_bd.tcl`은 원본 생성 Tcl, `scripts/rebuild_hardware.tcl`은 새 복원 보조 스크립트입니다.
 - 캐시·컴파일 결과·BSP·원본 XPR·XSA·bitstream·ELF는 등록하지 않습니다. [빌드 가이드](build.md)로 재생성합니다.
-- README, 가이드 및 검증 기록은 원본 발표자료(2026.11.29, 29 slides), 소스, 2026.12.13 사용자 실행 로그 및 스크린샷을 바탕으로 새로 작성했습니다. 영상은 원본 MOV의 영상 스트림을 무음 MP4로 변환한 것입니다. 스크린샷은 관련 결과 영역만 잘랐습니다.
+- README, 가이드 및 검증 기록은 원본 기술보고서(PPTX, 2026.11.29, 29쪽), 소스, 2026.12.13 사용자 실행 로그 및 스크린샷을 바탕으로 새로 작성했습니다. 영상은 원본 MOV의 영상 스트림을 무음 MP4로 변환한 것입니다. 스크린샷은 관련 결과 영역만 잘랐습니다.
 - 사용자 환경에서 시뮬레이션 4종, Tcl 프로젝트 복원, 합성·구현, bitstream, XSA, Vitis 펌웨어 빌드까지 확인했습니다. 새 FPGA 실물 동작 검증은 하지 않았습니다.
 
 ## Code origin and contribution boundaries
@@ -29,4 +29,4 @@ Vivado/Vitis 생성 IP scaffolding, AMD/Xilinx IP 및 드라이버, Digilent 보
 
 저장소에는 별도의 `LICENSE` 파일이 포함되어 있지 않습니다. 따라서 저장소 전체에 대해 포괄적인 오픈소스 사용 허가가 부여된 것으로 해석해서는 안 됩니다. 파일을 재사용·수정·재배포하거나 상업적으로 이용하려는 경우에는 해당 파일의 원본 라이선스와 배포 조건을 확인하고, 필요한 경우 원권리자 또는 교육기관의 허가를 받아야 합니다. 권리나 배포 조건을 확인할 수 없는 자료는 별도 허가 없이 재배포하지 않는 것을 원칙으로 합니다.
 
-원본 발표자료에서 언급한 Digilent Basys 3 Reference Manual (502-183), AMD Artix-7 DS181, Arm AMBA AXI and ACE Specification IHI 0022H, Analog Devices ADXL362 Data Sheet는 출처 확인을 위해 참조했으며, 해당 문서 전체를 이 저장소에 포함하거나 재배포하지 않습니다.
+원본 기술보고서에서 언급한 Digilent Basys 3 Reference Manual (502-183), AMD Artix-7 DS181, Arm AMBA AXI and ACE Specification IHI 0022H, Analog Devices ADXL362 Data Sheet는 출처 확인을 위해 참조했으며, 해당 문서 전체를 이 저장소에 포함하거나 재배포하지 않습니다.
