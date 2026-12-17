@@ -15,6 +15,13 @@ Basys 3에서 UART로 입력한 1바이트(0–255)를 MicroBlaze와 AXI4-Lite S
 | **7/7** 표시 일치 | **4/4** PASS | **4/4** PASS |
 | 11월 · 1 MHz | 12월 · 1 MHz 및 10 MHz | 12월 · 1 MHz 및 10 MHz |
 
+**핵심 설계 판단:** TDR 쓰기 직후 BUSY 상태 공백을 방지하는 AXI 레지스터 로직과 SPI Slave·MicroBlaze 펌웨어 통합.
+
+**핵심 코드:** [SPI Slave](rtl/spi_slave.v) · [AXI 레지스터](ip_repo/spi_1.0/hdl/spi_v1_0_S00_AXI.v) · [C 펌웨어](firmware/main.c)
+
+**Notion:** [프로젝트 상세 및 PDF](https://app.notion.com/p/4315d7e0a4f0812db0f2fcc60599911e) · [전체 포트폴리오](https://app.notion.com/p/4315d7e0a4f0806fae59e16c27ac04a9)  
+**검증 자료:** [상세 기록](docs/results/verification.md) · [빌드 가이드](docs/build.md)
+
 ## 1. Demo
 
 [![Basys 3 — UART 0xAA 입력, FND 0170 표시](docs/images/board-demo-aa.jpg)](docs/images/board-demo.mov)
